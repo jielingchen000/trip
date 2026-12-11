@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧨 春节京山·宋河行程</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+        :root {
+            --red: #c41e1e;
+            --red-light: #e84040;
+            --gold: #d4a017;
+            --gold-light: #f0d060;
+            --bg-cream: #fdf6ec;
+            --bg-card: #fffaf2;
+            --text-dark: #3a1a1a;
+            --text-muted: #7a5a4a;
+            --border-gold: #e8c86080;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* ---- 顶部横幅 ---- */
+        .top-banner {
+            background: linear-gradient(135deg, var(--red) 0%, #a01010 50%, var(--red) 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 60px 20px 50px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .top-banner::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 15% 30%, rgba(255,215,0,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 85% 70%, rgba(255,215,0,0.12) 0%, transparent 50%);
+        }
+
+        .top-banner::after {
+            content: '🏮 🧧 🏮 🧧 🏮 🧧 🏮 🧧 🏮 🧧 🏮';
+            position: absolute;
+            top: 8px;
+            left: 0;
+            width: 200%;
+            font-size: 20px;
+            letter-spacing: 12px;
+            opacity: 0.5;
+            animation: scroll-lanterns 20s linear infinite;
+        }
+
+        @keyframes scroll-lanterns {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .banner-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 2.6em;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            position: relative;
+            margin-bottom: 8px;
+        }
+
+        .banner-sub {
+            font-size: 1.1em;
+            font-weight: 300;
+            opacity: 0.9;
+            position: relative;
+            letter-spacing: 4px;
+        }
+
+        .banner-emoji { font-size: 3em; margin-bottom: 12px; position: relative; }
+
+        /* ---- 主容器 ---- */
+        .container {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+        }
+
+        /* ---- 欢迎词 ---- */
+        .welcome {
+            text-align: center;
+            margin-bottom: 32px;
+            padding: 0 10px;
+        }
+
+        .welcome p {
+            font-size: 1.05em;
+            color: var(--text-muted);
+            line-height: 2;
+        }
+
+        .welcome .name {
+            color: var(--red);
+            font-weight: 600;
+        }
+
+        /* ---- 行程概览 ---- */
+        .overview {
+            background: linear-gradient(135deg, #fff9f0, #fff5e6);
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin-bottom: 36px;
+            position: relative;
+        }
+
+        .overview::before {
+            content: '📋';
+            position: absolute;
+            top: -16px;
+            left: 24px;
+            font-size: 28px;
+            background: var(--bg-cream);
+            padding: 0 8px;
+        }
+
+        .overview h2 {
+            font-family: 'Noto Serif SC', serif;
+            color: var(--red);
+            font-size: 1.3em;
+            margin-bottom: 14px;
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px 24px;
+        }
+
+        .overview-item { font-size: 0.95em; }
+
+        .overview-item .label {
+            color: var(--text-muted);
+            font-size: 0.85em;
+        }
+
+        .overview-item .value { font-weight: 500; }
+
+        /* ---- 版本切换 ---- */
+        .version-switcher {
+            display: flex;
+            gap: 0;
+            margin-bottom: 32px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid var(--red);
+        }
+
+        .version-tab {
+            flex: 1;
+            padding: 14px 16px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 500;
+            transition: all 0.25s;
+            background: var(--bg-card);
+            color: var(--text-muted);
+            border: none;
+            font-family: inherit;
+            line-height: 1.5;
+        }
+
+        .version-tab:first-child {
+            border-right: 1px solid var(--red);
+        }
+
+        .version-tab.active {
+            background: var(--red);
+            color: #fff;
+        }
+
+        .version-tab:not(.active):hover {
+            background: #fff0ee;
+        }
+
+        .version-tab .tab-emoji {
+            display: block;
+            font-size: 1.4em;
+            margin-bottom: 4px;
+        }
+
+        .version-content { display: none; }
+        .version-content.active { display: block; }
+
+        /* ---- 天卡片 ---- */
+        .day-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            margin-bottom: 28px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(180,120,40,0.06);
+            transition: box-shadow 0.2s;
+        }
+
+        .day-card:hover {
+            box-shadow: 0 4px 20px rgba(180,120,40,0.12);
+        }
+
+        .day-header {
+            background: linear-gradient(135deg, var(--red), var(--red-light));
+            color: #fff;
+            padding: 16px 28px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .day-num {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 2em;
+            font-weight: 700;
+            line-height: 1;
+            opacity: 0.9;
+        }
+
+        .day-info { flex: 1; }
+
+        .day-info h3 {
+            font-size: 1.15em;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .day-info .date-hint {
+            font-size: 0.82em;
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        .day-body { padding: 24px 28px; }
+
+        /* ---- 时间段 ---- */
+        .time-block {
+            margin-bottom: 22px;
+            padding-left: 20px;
+            border-left: 3px solid var(--gold-light);
+            position: relative;
+        }
+
+        .time-block:last-child { margin-bottom: 0; }
+
+        .time-block::before {
+            content: '';
+            position: absolute;
+            left: -7px;
+            top: 6px;
+            width: 11px;
+            height: 11px;
+            background: var(--gold);
+            border-radius: 50%;
+            border: 2px solid var(--bg-card);
+        }
+
+        .time-label {
+            font-family: 'Noto Serif SC', serif;
+            color: var(--red);
+            font-weight: 600;
+            font-size: 1.05em;
+            margin-bottom: 6px;
+        }
+
+        .time-block p {
+            font-size: 0.95em;
+            color: var(--text-dark);
+            margin-bottom: 6px;
+        }
+
+        .highlight { color: var(--red); font-weight: 500; }
+
+        .food-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #fff3e0, #ffe8cc);
+            border: 1px solid #f0d0a0;
+            border-radius: 20px;
+            padding: 2px 12px;
+            font-size: 0.85em;
+            margin: 2px 4px 2px 0;
+            color: #a06020;
+        }
+
+        .spot-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #fce4ec, #f8d0d8);
+            border: 1px solid #e8a0a0;
+            border-radius: 20px;
+            padding: 2px 12px;
+            font-size: 0.85em;
+            margin: 2px 4px 2px 0;
+            color: #a03040;
+        }
+
+        .story-box {
+            background: linear-gradient(135deg, #fefaf4, #fdf5ea);
+            border: 1px dashed var(--border-gold);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: var(--text-muted);
+            line-height: 1.9;
+        }
+
+        .story-box::before { content: '💡 '; }
+
+        /* ---- 美食推荐 ---- */
+        .food-section {
+            background: linear-gradient(135deg, #fff9f0, #fff4e4);
+            border: 1px solid var(--border-gold);
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin-bottom: 28px;
+            position: relative;
+        }
+
+        .food-section::before {
+            content: '🍽️';
+            position: absolute;
+            top: -16px;
+            left: 24px;
+            font-size: 28px;
+            background: var(--bg-cream);
+            padding: 0 8px;
+        }
+
+        .food-section h2 {
+            font-family: 'Noto Serif SC', serif;
+            color: var(--red);
+            font-size: 1.3em;
+            margin-bottom: 14px;
+        }
+
+        .food-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            align-items: flex-start;
+        }
+
+        .food-item:last-child { margin-bottom: 0; }
+
+        .food-icon { font-size: 1.5em; flex-shrink: 0; margin-top: 2px; }
+
+        .food-name { font-weight: 600; color: var(--red); }
+
+        .food-desc { font-size: 0.92em; color: var(--text-muted); }
+
+        /* ---- 温馨提示 ---- */
+        .tips-section {
+            background: linear-gradient(135deg, #fef0f0, #fde8e4);
+            border: 1px solid #e8c0b0;
+            border-radius: 16px;
+            padding: 28px 32px;
+            position: relative;
+        }
+
+        .tips-section::before {
+            content: '🧧';
+            position: absolute;
+            top: -16px;
+            left: 24px;
+            font-size: 28px;
+            background: var(--bg-cream);
+            padding: 0 8px;
+        }
+
+        .tips-section h2 {
+            font-family: 'Noto Serif SC', serif;
+            color: var(--red);
+            font-size: 1.3em;
+            margin-bottom: 14px;
+        }
+
+        .tips-section ul { padding-left: 18px; }
+
+        .tips-section li {
+            font-size: 0.93em;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+
+        /* ---- 页脚 ---- */
+        .footer {
+            text-align: center;
+            padding: 40px 20px 20px;
+            color: var(--text-muted);
+            font-size: 0.85em;
+        }
+
+        .footer-emoji { font-size: 2em; margin-bottom: 8px; }
+
+        /* ---- 响应式 ---- */
+        @media (max-width: 600px) {
+            .banner-title { font-size: 1.8em; }
+            .overview-grid { grid-template-columns: 1fr; }
+            .day-header { padding: 14px 20px; }
+            .day-body { padding: 20px; }
+            .time-block { padding-left: 16px; }
+            .overview, .food-section, .tips-section { padding: 24px 20px; }
+            .version-tab { padding: 12px 10px; font-size: 0.88em; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 顶部横幅 -->
+<div class="top-banner">
+    <div class="banner-emoji">🧨</div>
+    <div class="banner-title">春节京山 · 宋河行程</div>
+    <div class="banner-sub">初三 — 初五 ｜ 京山欢迎你们</div>
+</div>
+
+<div class="container">
+
+    <!-- 欢迎词 -->
+    <div class="welcome">
+        <p>
+欢迎来京山！<br>
+            这份小行程帮大家提前了解这几天的安排，轻松为主，吃好玩好 🎉
+        </p>
+    </div>
+
+    <!-- 行程概览 -->
+    <div class="overview">
+        <h2>行程概览</h2>
+        <div class="overview-grid">
+            <div class="overview-item">
+                <div class="label">📍 目的地</div>
+                <div class="value">湖北省京山市 → 宋河镇·发水河村</div>
+            </div>
+            <div class="overview-item">
+                <div class="label">🗓️ 时间</div>
+                <div class="value">初三下午/晚上 至 初五中午</div>
+            </div>
+            <div class="overview-item">
+                <div class="label">🎯 主题</div>
+                <div class="value">两家人新春相聚，一起感受京山与宋河的年味</div>
+            </div>
+            <div class="overview-item">
+                <div class="label">🏨 住宿安排</div>
+                <div class="value">初三晚住京山市区 → 初四晚住宋河镇</div>
+            </div>
+            <div class="overview-item">
+                <div class="label">🌡️ 气温参考</div>
+                <div class="value">0 ~ 8°C，注意保暖</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 版本切换 -->
+    <div class="version-switcher">
+        <button class="version-tab active" onclick="switchVersion('afternoon')">
+            <span class="tab-emoji">🌤️</span>
+            初三中午 / 下午到达
+        </button>
+        <button class="version-tab" onclick="switchVersion('evening')">
+            <span class="tab-emoji">🌙</span>
+            初三晚上到达
+        </button>
+    </div>
+
+    <!-- ===================== 版本 A：下午到达 ===================== -->
+    <div id="version-afternoon" class="version-content active">
+
+        <!-- 初三 -->
+        <div class="day-card">
+            <div class="day-header">
+                <div class="day-num">初三</div>
+                <div class="day-info">
+                    <h3>抵达京山 · 年味初体验</h3>
+                    <div class="date-hint">下午抵达，逛城区、品美食</div>
+                </div>
+            </div>
+            <div class="day-body">
+                <div class="time-block">
+                    <div class="time-label">🌤️ 下午 · 抵达 & 城区漫步</div>
+                    <p>抵达京山后先安顿休息，然后在城区走走，感受小城的春节氛围。</p>
+                    <p>
+                        <span class="spot-tag">文峰公园</span>
+                        <span class="spot-tag">城区年味街景</span>
+                        <span class="spot-tag">网球主题公园</span>
+                    </p>
+                    <div class="story-box">
+                        京山因城东<span class="highlight">"京源山"</span>得名，北靠大洪山、南接江汉平原，自古是楚文化腹地。京山还是全国闻名的<span class="highlight">"网球特色城市"</span>，全市 300 多片球场、10 万多人常年打球，在全国县级市里排第一。
+                    </div>
+                </div>
+
+                <div class="time-block">
+                    <div class="time-label">🌙 晚上 · 京山特色晚餐</div>
+                    <p>第一顿饭安排京山本地特色菜，尝尝地道风味。</p>
+                    <p>
+                        <span class="food-tag">🥘 蟠龙菜</span>
+                        <span class="food-tag">🍚 京山桥米饭</span>
+                        <span class="food-tag">🥬 白花菜</span>
+                        <span class="food-tag">🐔 板栗炖鸡</span>
+                    </p>
+                    <div class="story-box">
+                        <span class="highlight">蟠龙菜</span>是京山最具代表性的传统名菜，造型似蟠龙，肥而不腻，逢年过节必上桌。<span class="highlight">京山桥米</span>是国家地理标志产品，米粒细长、口感清香，是京山最知名的物产之一。
+                    </div>
+                    <p style="margin-top: 12px;">🏨 <strong>夜宿京山市区</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 初四 -->
+        <div class="day-card">
+            <div class="day-header">
+                <div class="day-num">初四</div>
+                <div class="day-info">
+                    <h3>京山深度游 · 转场宋河</h3>
+                    <div class="date-hint">特色早餐 → 市区闲逛 → 午餐 → 前往宋河镇</div>                </div>
+            </div>
+            <div class="day-body">
+                <div class="time-block">
+                    <div class="time-label">🌅 上午 · 京山特色早餐 & 市区闲逛</div>
+                    <p>早上吃一顿正宗的京山过早——锅盔配汤，这是京山人最经典的早餐搭配。</p>
+                    <p>
+                        <span class="food-tag">🫓 锅盔</span>
+                        <span class="food-tag">🍲 各式汤品</span>
+                    </p>
+                    <div class="story-box">
+                        <span class="highlight">锅盔</span>是京山早餐的灵魂，外酥里嫩，配上一碗热腾腾的汤，是本地人每天早上的标配。来京山不吃锅盔，等于没来过！
+                    </div>
+                    <p style="margin-top: 12px;">吃完早餐后在市区随意逛逛，看看年货市场、街头巷尾的过年装饰，不赶行程，轻松自在。</p>
+                    <p>
+                        <span class="spot-tag">年货市场</span>
+                        <span class="spot-tag">城区街景散步</span>
+                    </p>
+                </div>
+
+                <div class="time-block">
+                    <div class="time-label">🍲 中午 · 午餐（餐馆）</div>
+                    <p>中午到餐馆，两家人一起吃顿好的，好好尝尝京山的特色菜。</p>
+                </div>
+
+                <div class="time-block">
+                    <div class="time-label">🚗 下午 · 前往宋河镇 · 发水河村</div>
+                    <p>午饭后出发前往宋河镇。沿途可以欣赏京山的田园风光——冬季稻田、丘陵、水塘，和城区景观完全不同。</p>
+                    <p>到了发水河村后，在村里走走：看看村落格局、冬天的田野，感受乡村过年的气氛。</p>
+                    <div class="story-box">
+                        京山下辖 14 个镇，宋河是其中之一，属于典型的鄂中丘陵农业乡镇。从城区到宋河一路风景变化明显，是体验"从城到乡"的好时机。
+                    </div>
+                </div>
+
+                <div class="time-block">
+                    <div class="time-label">🌙 晚上 · 乡村围炉夜话</div>
+                    <p>在家吃饭、聊家常。如果赶上放烟花鞭炮，年味拉满。</p>
+                    <p>围炉烤火聊天——湖北农村过年最舒服的时刻 🔥</p>
+                    <p>🏨 <strong>夜宿宋河镇</strong></p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===================== 版本 B：晚上到达 ===================== -->
+    <div id="version-evening" class="version-content">
+
+        <!-- 初三 -->
+        <div class="day-card">
+            <div class="day-header">
+                <div class="day-num">初三</div>
+                <div class="day-info">
+                    <h3>抵达京山 · 接风洗尘</h3>
+                    <div class="date-hint">晚上抵达，接风晚餐</div>
+                </div>
+            </div>
+            <div class="day-body">
+                <div class="time-block">
+                    <div class="time-label">🌙 晚上 · 接风晚餐</div>
+                    <p>到达京山后直接安排晚餐，一顿热乎饭接风洗尘，尝尝京山的地道风味。</p>
+                    <p>
+                        <span class="food-tag">🥘 蟠龙菜</span>
+                        <span class="food-tag">🍚 京山桥米饭</span>
+                        <span class="food-tag">🥬 白花菜</span>
+                        <span class="food-tag">🐔 板栗炖鸡</span>
+                    </p>
+                    <div class="story-box">
+                        <span class="highlight">蟠龙菜</span>是京山最具代表性的传统名菜，造型似蟠龙，肥而不腻，逢年过节必上桌。<span class="highlight">京山桥米</span>是国家地理标志产品，米粒细长、口感清香，是京山最知名的物产之一。
+                    </div>
+                    <p style="margin-top: 12px;">吃完饭早点休息，养好精神，明天逛京山 😴</p>
+                    <p>🏨 <strong>夜宿京山市区</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 初四 -->
+        <div class="day-card">
+            <div class="day-header">
+                <div class="day-num">初四</div>
+                <div class="day-info">
+                    <h3>京山城区游 · 转场宋河</h3>
+                    <div class="date-hint">特色早餐 → 文峰公园 → 午餐 → 前往宋河镇</div>
+                </div>
+            </div>
+            <div class="day-body">
+                <div class="time-block">
+                    <div class="time-label">🌅 上午 · 京山特色早餐 & 文峰公园</div>
+                    <p>早上先吃一顿正宗的京山过早——锅盔配汤，这是京山人最经典的早餐搭配。</p>
+                    <p>
+                        <span class="food-tag">🫓 锅盔</span>
+                        <span class="food-tag">🍲 各式汤品</span>
+                    </p>
+                    <div class="story-box">
+                        <span class="highlight">锅盔</span>是京山早餐的灵魂，外酥里嫩，配上一碗热腾腾的汤，是本地人每天早上的标配。来京山不吃锅盔，等于没来过！
+                    </div>
+                    <p style="margin-top: 12px;">吃完早餐去文峰公园逛逛，顺便在城区走一走，感受京山的春节氛围和网球城特色。</p>
+                    <p>
+                        <span class="spot-tag">文峰公园</span>
+                        <span class="spot-tag">城区年味街景</span>
+                        <span class="spot-tag">网球主题公园</span>
+                    </p>
+                    <div class="story-box">
+                        京山因城东<span class="highlight">"京源山"</span>得名，北靠大洪山、南接江汉平原，自古是楚文化腹地。京山还是全国闻名的<span class="highlight">"网球特色城市"</span>，全市 300 多片球场、10 万多人常年打球，在全国县级市里排第一。
+                    </div>
+                </div>
+
+                <div class="time-block">
+                    <div class="time-label">🍲 中午 · 午餐（餐馆）</div>
+                    <p>中午到餐馆，两家人一起吃顿好的，好好尝尝京山的特色菜。</p>
+                </div>
+
+                <div class="time-block">
+                    <div class="time-label">🚗 下午 · 前往宋河镇 · 发水河村</div>
+                    <p>午饭后出发前往宋河镇。沿途可以欣赏京山的田园风光——冬季稻田、丘陵、水塘，和城区景观完全不同。</p>
+                    <p>到了发水河村后，在村里走走：看看村落格局、冬天的田野，感受乡村过年的气氛。</p>
+                    <div class="story-box">
+                        京山下辖 14 个镇，宋河是其中之一，属于典型的鄂中丘陵农业乡镇。从城区到宋河一路风景变化明显，是体验"从城到乡"的好时机。
+                    </div>
+                </div>
+
+                <div class="time-block">
+                    <div class="time-label">🌙 晚上 · 乡村围炉夜话</div>
+                    <p>在家吃饭、聊家常。如果赶上放烟花鞭炮，年味拉满。</p>
+                    <p>围炉烤火聊天——湖北农村过年最舒服的时刻 🔥</p>
+                    <p>🏨 <strong>夜宿宋河镇</strong></p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===================== 共用：初五 ===================== -->
+    <div class="day-card">
+        <div class="day-header">
+            <div class="day-num">初五</div>
+            <div class="day-info">
+                <h3>宋河晨光 · 依依惜别</h3>
+                <div class="date-hint">乡村清晨 → 集镇烟火气 → 返程</div>
+            </div>
+        </div>
+        <div class="day-body">
+            <div class="time-block">
+                <div class="time-label">🌅 上午 · 发水河村 & 宋河镇</div>
+                <p>在发水河村和宋河镇附近转转，体验乡村清晨的宁静。</p>
+                <p>
+                    <span class="spot-tag">冬季田野与河流</span>
+                    <span class="spot-tag">宋河镇集市街道</span>
+                    <span class="spot-tag">村落自然风光</span>
+                </p>
+                <div class="story-box">
+                    京山有<span class="highlight">"对节白蜡"</span>这种珍稀树种，是本地特有的"植物活化石"，路边如果看到可以认一认。
+                </div>
+            </div>
+
+            <div class="time-block">
+                <div class="time-label">🍜 中午 · 午饭 & 返程</div>
+                <p>吃完午饭，送大家到京山火车站，期待下次再聚！🧧</p>
+            </div>
+
+            <div class="time-block">
+                <div class="time-label">🚆 京山 → 武汉 火车参考</div>
+                <p>两趟车可以自由选择，时间都很方便：</p>
+                <p>
+                    <span class="spot-tag">🕐 13:44 出发</span>
+                    <span class="spot-tag">🕔 17:12 出发</span>
+                </p>
+                <p>如果坐下午那趟，上午还能多逛会儿，不着急。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 京山美食速览 -->
+    <div class="food-section">
+        <h2>京山美食速览</h2>
+
+        <div class="food-item">
+            <div class="food-icon">🫓</div>
+            <div>
+                <div class="food-name">锅盔 + 各式汤</div>
+                <div class="food-desc">京山过早的经典搭配。锅盔外酥里嫩，配一碗热汤，是本地人雷打不动的早餐仪式。</div>
+            </div>
+        </div>
+
+        <div class="food-item">
+            <div class="food-icon">🐉</div>
+            <div>
+                <div class="food-name">蟠龙菜</div>
+                <div class="food-desc">京山第一名菜，以鱼肉和猪肉为主料，造型如蟠龙盘踞，年节宴席必备。</div>
+            </div>
+        </div>
+
+        <div class="food-item">
+            <div class="food-icon">🌾</div>
+            <div>
+                <div class="food-name">京山桥米</div>
+                <div class="food-desc">国家地理标志产品，米粒细长透明，煮饭清香扑鼻，是京山最知名的物产。</div>
+            </div>
+        </div>
+
+        <div class="food-item">
+            <div class="food-icon">🥬</div>
+            <div>
+                <div class="food-name">京山白花菜</div>
+                <div class="food-desc">京山特有的腌制蔬菜，风味独特，是当地家家户户都会做的下饭小菜。</div>
+            </div>
+        </div>
+
+        <div class="food-item">
+            <div class="food-icon">🍵</div>
+            <div>
+                <div class="food-name">米茶</div>
+                <div class="food-desc">大米炒至微黄后煮成的茶汤，清淡爽口，是鄂中地区的传统饮品。</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 温馨提示 -->
+    <div class="tips-section">
+        <h2>温馨提示</h2>
+        <ul>
+            <li>🌡️ 京山春节期间气温约 <strong>0 ~ 8°C</strong>，记得带好保暖衣物，到了宋河乡村会更冷一些。</li>
+            <li>📖 <strong>绿林寨</strong>是京山最有历史分量的景点——中国历史上"绿林起义"的发源地，"绿林好汉"这个词就来自京山的绿林山。冬天不便前往，到了可以听听这段故事。</li>
+            <li>🏛️ <strong>屈家岭遗址</strong>是长江中游最重要的新石器时代遗址之一（距今约 5000 年），就在京山境内，是全国重点文保单位。</li>
+            <li>🎾 京山全市有 <strong>300 多片网球场</strong>，超过 <strong>10 万人</strong>常年参与网球运动，在全国县级市中排名第一——散步时留意路边的球场，很容易偶遇。</li>
+            <li>🧨 初五是"破五"，民间有放鞭炮、吃饺子的习俗，可以入乡随俗，热闹收尾。</li>
+        </ul>
+    </div>
+
+</div>
+
+<div class="footer">
+    <div class="footer-emoji">🏮🧧🏮</div>
+    <div>新春快乐 · 京山欢迎你们</div>
+</div>
+
+<script>
+    function switchVersion(version) {
+        // 切换 tab 样式
+        document.querySelectorAll('.version-tab').forEach(function (tab) {
+            tab.classList.remove('active');
+        });
+        event.currentTarget.classList.add('active');
+
+        // 切换内容
+        document.querySelectorAll('.version-content').forEach(function (content) {
+            content.classList.remove('active');
+        });
+        document.getElementById('version-' + version).classList.add('active');
+    }
+</script>
+
+</body>
+</html>
